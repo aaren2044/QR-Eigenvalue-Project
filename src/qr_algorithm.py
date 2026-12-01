@@ -22,7 +22,7 @@ def off_diagonal_norm(A):
 
     return np.linalg.norm(off_diagonal, ord="fro")
 
-def qr_algorithm(A, tolerance=1e-8, max_iterations=1000):
+def qr_algorithm(A, tolerance=1e-8, max_iterations=1000000):
     """
     Perform repeated QR iterations until convergence.
 
@@ -43,6 +43,8 @@ def qr_algorithm(A, tolerance=1e-8, max_iterations=1000):
         Number of iterations performed.
     errors : list
         Off-diagonal error at each iteration.
+    converged : bool
+        Whether the algorithm reached the specified tolerance.
     """
 
     # Make a copy so the original matrix remains unchanged
@@ -57,6 +59,7 @@ def qr_algorithm(A, tolerance=1e-8, max_iterations=1000):
         raise ValueError("Input matrix must be symmetric.")
 
     errors = []
+    converged = False
 
     for iteration in range(1, max_iterations + 1):
 
@@ -70,9 +73,10 @@ def qr_algorithm(A, tolerance=1e-8, max_iterations=1000):
 
         # Check convergence
         if error < tolerance:
+            converged = True
             break
 
     # Extract diagonal entries as eigenvalues
     eigenvalues = np.diag(A).copy()
 
-    return eigenvalues, iteration, errors
+    return eigenvalues, iteration, errors, converged
