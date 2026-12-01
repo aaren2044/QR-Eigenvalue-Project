@@ -40,16 +40,13 @@ print(reference)
 print("\nMaximum Absolute Error:")
 print(np.max(np.abs(np.sort(eigenvalues) - reference)))
 
+iterations_range = range(1, len(errors) + 1)
+
 plt.figure(figsize=(8, 5))
-
-plt.plot(errors)
-
+plt.plot(iterations_range, errors)
 plt.yscale("log")
-
 plt.xlabel("Iteration")
 plt.ylabel("Off-Diagonal Frobenius Norm")
-plt.title("QR Algorithm Convergence (5x5 Matrix)")
-
+plt.title("QR Algorithm Convergence")
 plt.grid(True)
-
 plt.show()
