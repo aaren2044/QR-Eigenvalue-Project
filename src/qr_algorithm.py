@@ -3,36 +3,76 @@ import numpy as np
 def qr_step(A):
     """
     Perform one iteration of the QR algorithm.
-
-    Parameters
-    ----------
-    A : numpy.ndarray
-        A square matrix.
-
-    Returns
-    -------
-    numpy.ndarray
-        The transformed matrix after one QR iteration.
     """
 
-    # Step 1: Decompose A into Q and R
     Q, R = np.linalg.qr(A)
 
-    # Step 2: Multiply R by Q (reverse order)
     A_new = R @ Q
 
     return A_new
 
 def off_diagonal_norm(A):
     """
-    Calculate the Frobenius norm of the off-diagonal elements.
+    Calculate the Frobenius norm of off-diagonal elements.
     """
 
-    # Keep only the diagonal elements
     diagonal = np.diag(np.diag(A))
 
-    # Remove the diagonal from the original matrix
     off_diagonal = A - diagonal
 
-    # Calculate Frobenius norm
     return np.linalg.norm(off_diagonal, ord="fro")
+
+def qr_algorithm(A, tolerance=1e-8, max_iterations=1000):
+    """
+    Perform repeated QR iterations until convergence.
+
+    Parameters
+    ----------
+    A : numpy.ndarray
+        Real symmetric square matrix.
+    tolerance : float
+        Convergence threshold.
+    max_iterations : int
+        Maximum number of iterations.
+
+    Returns
+    -------
+    eigenvalues : numpy.ndarray
+        Approximate eigenvalues.
+    iterations : int
+        Number of iterations performed.
+    errors : list
+        Off-diagonal error at each iteration.
+    """
+
+    # Make a copy so the original matrix remains unchanged
+    A = np.array(A, dtype=float, copy=True)
+
+    # Validate matrix dimensions
+    if A.ndim != 2 or A.shape[0] != A.shape[1]:
+        raise ValueError("Input must be a square matrix.")
+
+    # Validate symmetry
+    if not np.allclose(A, A.T):
+        raise ValueError("Input matrix must be symmetric.")
+
+    errors = []
+
+    for iteration in range(1, max_iterations + 1):
+
+        # Perform one QR iteration
+        A = qr_step(A)
+
+        # Calculate off-diagonal error
+        error = off_diagonal_norm(A)
+
+        errors.append(error)
+
+        # Check convergence
+        if error < tolerance:
+            break
+
+    # Extract diagonal entries as eigenvalues
+    eigenvalues = np.diag(A).copy()
+
+    return eigenvalues, iteration, errors
