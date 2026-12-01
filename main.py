@@ -1,16 +1,20 @@
 import numpy as np
 from src.qr_algorithm import qr_algorithm
+from src.matrix_generator import generate_symmetric_matrix
+import matplotlib.pyplot as plt
 
 # A = np.array([
 #     [2.0, 1.0],
 #     [1.0, 2.0]
 # ])
 
-A = np.array([
-    [4.0, 1.0, 2.0],
-    [1.0, 3.0, 0.0],
-    [2.0, 0.0, 5.0]
-])
+# A = np.array([
+#     [4.0, 1.0, 2.0],
+#     [1.0, 3.0, 0.0],
+#     [2.0, 0.0, 5.0]
+# ])
+
+A = generate_symmetric_matrix(5, seed=42)
 
 print("Original Matrix:")
 print(A)
@@ -35,3 +39,17 @@ print(reference)
 
 print("\nMaximum Absolute Error:")
 print(np.max(np.abs(np.sort(eigenvalues) - reference)))
+
+plt.figure(figsize=(8, 5))
+
+plt.plot(errors)
+
+plt.yscale("log")
+
+plt.xlabel("Iteration")
+plt.ylabel("Off-Diagonal Frobenius Norm")
+plt.title("QR Algorithm Convergence (5x5 Matrix)")
+
+plt.grid(True)
+
+plt.show()
