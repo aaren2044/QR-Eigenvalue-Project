@@ -1,5 +1,5 @@
 import numpy as np
-from src.qr_algorithm import qr_step
+from src.qr_algorithm import qr_step, off_diagonal_norm
 
 A = np.array([
     [2.0, 1.0],
@@ -9,18 +9,10 @@ A = np.array([
 print("Original Matrix:")
 print(A)
 
-# Perform one QR iteration
 A_new = qr_step(A)
 
 print("\nMatrix after one QR iteration:")
 print(A_new)
 
-# Verify eigenvalues are preserved
-original_eigenvalues = np.linalg.eigvalsh(A)
-new_eigenvalues = np.linalg.eigvalsh(A_new)
-
-print("\nOriginal Eigenvalues:")
-print(original_eigenvalues)
-
-print("\nNew Eigenvalues:")
-print(new_eigenvalues)
+print("\nOff-diagonal error:")
+print(off_diagonal_norm(A_new))
