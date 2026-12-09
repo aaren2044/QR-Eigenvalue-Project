@@ -1,0 +1,5 @@
+Test Case,Iterations,Converged,Max Eigenvalue Error,Final Error
+Diagonal Matrix,0,True,0.0,0.0
+Repeated Eigenvalues,0,True,0.0,0.0
+Closely Spaced Eigenvalues,1,True,2.220446049250313e-16,1.6044739195705914e-17
+Block Diagonal Matrix,2,True,4.440892098500626e-16,1.5527801134105318e-16
